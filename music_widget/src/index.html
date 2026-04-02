@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Widget</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  
+  </head>
+  <body>
+
+    <!--
+      STRUCTURE:
+      #widget-container  — positions everything relative to the iPod base
+        canvas#widget    — draws the iPod pixel art base image only
+        #overlay         — HTML layer on top, same size as the canvas
+          #album-art     — album cover displayed in the LCD area
+          #song-info     — title + artist text
+          #progress-wrap — clickable progress bar
+          #controls      — interactive buttons (prev, play/pause, next)
+          #vol-wrap      — volume up / down buttons
+    -->
+
+    <div id="widget-container">
+      <canvas id="widget"></canvas>
+
+      <div id="overlay">
+
+        <!-- Album art shown in the screen area of the iPod -->
+        <img id="album-art" src="" alt="album art" />
+
+        <!-- Song title + artist scrolling text -->
+        <div id="song-info">
+          <p id="song-title">Not playing</p>
+          <p id="song-artist"></p>
+        </div>
+
+        <!-- Progress bar — clicking seeks to that position -->
+        <div id="progress-wrap">
+          <div id="progress-fill"></div>
+          <!-- The pixel art progress bar image sits behind the fill -->
+          <img id="progressbar-img" src="./img/progressbar.png" alt="" />
+          <img id="progressbtn-img" src="./img/progressbtn.png" alt="" id="progress-thumb" />
+        </div>
+
+        <!-- Playback controls — each uses your pixel art button images -->
+        <div id="controls">
+          <button id="btn-prev"      class="ctrl-btn" aria-label="Previous">
+            <img src="./img/backward.png" alt="previous" />
+          </button>
+
+          <!--
+            Play/pause swaps between two images:
+            ./img/play.png  when paused
+            ./img/pause.png when playing
+            (rename your existing button images accordingly)
+          -->
+          <button id="btn-playpause" class="ctrl-btn" aria-label="Play / Pause">
+          </button>
+
+          <button id="btn-next"      class="ctrl-btn" aria-label="Next">
+            <img src="./img/forward.png" alt="next" />
+          </button>
+        </div>
+
+        <!-- Volume controls -->
+        <div id="vol-wrap">
+          <button id="btn-volup"   class="ctrl-btn" aria-label="Volume up">
+            <img src="./img/volup.png" alt="vol up" />
+          </button>
+          <button id="btn-voldown" class="ctrl-btn" aria-label="Volume down">
+            <img src="./img/voldown.png" alt="vol down" />
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>

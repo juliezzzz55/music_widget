@@ -1,0 +1,158 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#widget-container {
+    position: relative;
+    display: inline-block; 
+}
+
+#widget {
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges; /* Firefox */
+}
+
+#overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.ctrl-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: block;
+    image-rendering: pixelated;
+}
+
+.ctrl-btn img {
+    display: block;
+    image-rendering: pixelated;
+}
+
+.ctrl-btn:active img {
+    transform: translateY(1px);
+}
+
+#album-art {
+    position: absolute;
+    top:    150px;  
+    left:   350px; 
+    width:  300px; 
+    height: 300px; 
+    object-fit: cover;
+    image-rendering: pixelated;
+    /* display: none; */
+}
+
+#song-info {
+    position: absolute;
+    top:  450px; 
+    left:  440px;
+    width: 120px;
+    overflow: hidden;
+}
+
+#song-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 20px;
+    color: #2a013a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+
+#song-artist {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 15px;
+    color: #572969;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+#progress-wrap {
+    position: absolute;
+    top:  215px; 
+    left:  30px;
+    width: 120px;
+    height: 10px;
+    cursor: pointer;
+}
+
+#progressbar-img {
+    position: absolute;
+    top: 300px;
+    left: 235px;
+    width: 400%;
+    image-rendering: pixelated;
+}
+
+#progress-fill {
+    position: absolute;
+    top: 310px;
+    left: 260px;
+    height: 13px;
+    z-index: 50;
+    width: 400%; 
+    background: #c49ddd;
+    pointer-events: none;
+}
+
+#progress-thumb {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+#controls {
+    position: absolute;
+    top:  880px;
+    width: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#vol-wrap {
+    position: absolute;
+    top:  700px;
+    left: 462px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#btn-next {
+    position: absolute;
+    left: 620px
+}
+
+#btn-prev {
+    position: absolute;
+    left: 320px
+}
+
+#btn-voldown {
+    position: absolute;
+    top: 280px;
+}
